@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Company Story · FileSure</title>
+  <meta
+    name="description"
+    content="Turn raw Indian company MCA filings into a clear, audit-ready story in 60 seconds. Automatic unit normalization, anomaly detection, and interactive financial timeline."
+  />
+  <meta name="theme-color" content="#1B4D89" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">FS</div>
+        <div class="brand-text">
+          <span class="brand-name">FileSure</span>
+          <span class="brand-sub">Company Story</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-ghost hide-mobile" data-action="export-json" title="Download normalized JSON & findings">
+          Export JSON
+        </button>
+        <button type="button" class="btn btn-ghost hide-mobile" data-action="print-brief" title="Print or save PDF brief">
+          Print Brief
+        </button>
+        <button type="button" class="btn btn-primary" data-action="open-modal">
+          Load / Test JSON
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dynamic Content -->
+  <main id="app-root" class="main-content" aria-live="polite">
+    <noscript>
+      <div class="container">
+        <div class="state-card is-error">
+          <h1 class="state-title">JavaScript is required</h1>
+          <p class="state-msg">Please enable JavaScript to parse filings JSON, generate the timeline, and render interactive charts.</p>
+        </div>
+      </div>
+    </noscript>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>FileSure Company Story</strong> · Built as a take-home prototype for <a href="https://filesure.in" target="_blank" rel="noopener noreferrer">filesure.in</a>.
+        All parsing, normalization, and anomaly detection runs 100% locally in your browser.
+      </div>
+      <div>
+        Sample company &amp; figures are fictional. · <a href="tests/test-runner.html">Run test suite</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Load / Test JSON Modal -->
+  <div id="json-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="json-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 id="json-modal-title">Load or Test Filings JSON</h2>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="close-modal" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div>
+          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-muted);margin-bottom:8px;">
+            Quick test scenarios (edge cases included)
+          </div>
+          <div class="preset-grid">
+            <button type="button" class="preset-btn" data-action="load-preset" data-preset="official">
+              <strong>Tarangini Packaging (Official)</strong>
+              <span>19 raw filings · 8+ real anomalies</span>
+            </button>
+            <button type="button" class="preset-btn" data-action="load-preset" data-preset="empty">
+              <strong>Empty Filings List</strong>
+              <span>Valid company with 0 filings</span>
+            </button>
+            <button type="button" class="preset-btn" data-action="load-preset" data-preset="malformed">
+              <strong>Broken JSON Syntax</strong>
+              <span>Trailing comma &amp; unclosed brace</span>
+            </button>
+            <button type="button" class="preset-btn" data-action="load-preset" data-preset="wrongSchema">
+              <strong>Dirty / Wrong + XSS Test</strong>
+              <span>Bad dates, unknown unit, script tags</span>
+            </button>
+            <button type="button" class="preset-btn" data-action="load-preset" data-preset="stress" style="grid-column:1 / -1;">
+              <strong>Very Long Dataset (25 years · 480+ filings)</strong>
+              <span>Tests pagination, chart label thinning, long company names &amp; notes</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="upload-row" style="margin-bottom:6px;">
+            <label for="json-textarea" style="font-weight:600;color:var(--ink);">Paste custom JSON below:</label>
+            <label class="btn btn-sm" style="cursor:pointer;">
+              Upload .json file
+              <input type="file" id="json-file-input" accept=".json,application/json" style="display:none;" />
+            </label>
+          </div>
+          <textarea
+            id="json-textarea"
+            class="json-textarea"
+            spellcheck="false"
+            placeholder='{ "company": "Example Private Limited", "filings": [ ... ] }'
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" data-action="clear-json">Clear</button>
+        <button type="button" class="btn" data-action="close-modal">Cancel</button>
+        <button type="button" class="btn btn-primary" data-action="apply-json">Generate Story</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Classic deferred scripts: works seamlessly over both HTTPS and file:// -->
+  <script defer src="src/data-sample.js"></script>
+  <script defer src="src/parser.js"></script>
+  <script defer src="src/narrative.js"></script>
+  <script defer src="src/charts.js"></script>
+  <script defer src="src/ui.js"></script>
+  <script defer src="src/app.js"></script>
+</body>
+</html>
