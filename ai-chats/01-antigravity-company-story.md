@@ -736,3 +736,24 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force; & "C:\Users\a
 
 ---
 
+## Turn 22 — User (2026-12-29T14:09:14Z)
+
+no i hvae used anitigravity only
+
+### Assistant (2026-12-29T14:09:14Z)
+
+Even simpler — then `01-antigravity-company-story.md` is the only file you need in `ai-chats/`!
+
+Just paste this **single line** in your PowerShell window (which is already in `filesure-company-story`) and press **Enter**:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force; & "C:\Users\akash\.gemini\antigravity\scratch\export-chat.ps1"; git add ai-chats; git commit -m "Replace ai-chats with full verbatim export"; git push
+```
+
+Once it finishes, open this link in an **Incognito/Private window** to verify every single message is there in full:
+https://github.com/Akashjustin/filesure-company-story/blob/main/ai-chats/01-antigravity-company-story.md
+
+Paste the PowerShell output here if you see any error!
+
+---
+
